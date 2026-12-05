@@ -1,0 +1,5 @@
+Legacy Servers - cómo usarlo
+1. En la máquina donde correrán los servidores de Opticraft Legacy:  node agent.js
+2. Copiá el token que imprime. Abrí index.html en el navegador, pegá dirección (http://127.0.0.1:8787) y token.
+3. Creá un servidor: nombre, puerto, comando de inicio (usá {port} donde va el puerto) y carpeta.
+Estado "Online" = proceso vivo + puerto aceptando conexiones. Solo escucha en 127.0.0.1 y exige token.

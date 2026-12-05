@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legacy Servers · Opticraft</title>
+<style>
+:root{--bg:#1b1d22;--panel:#262a31;--panel2:#2f343c;--line:#3b414b;--tx:#eef0f3;--mu:#9aa3b0;--ac:#3fbf6f;--ac2:#2c9a56;--warn:#e8a93a;--bad:#e0524f;--sky:#4aa3df;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1f5;--panel:#fff;--panel2:#e6eaf0;--line:#d3d9e2;--tx:#1d2229;--mu:#5d6775;--ac:#2fa85f;--ac2:#238a4c;color-scheme:light}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.2px}
+.cube{width:28px;height:28px;background:linear-gradient(135deg,#5fd48b 0 50%,#2c9a56 50% 100%);border:3px solid #17341f;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;padding:9px 14px;border-radius:8px;color:var(--mu);font-weight:600}
+nav button[aria-selected=true]{background:var(--panel2);color:var(--tx)}
+.pad-chip{margin-left:auto;font-size:13px;color:var(--mu);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad)}.dot.on{background:var(--ac)}
+main{max-width:1100px;margin:auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font-weight:600}
+.btn.go{background:var(--ac);border-color:var(--ac2);color:#fff}.btn.go:hover{background:var(--ac2)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.big{padding:12px 26px;font-size:16px}
+/* servers */
+.srv{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;margin-bottom:12px}
+.ico{width:64px;height:64px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-weight:800;font-size:22px;border:1px solid var(--line)}
+.srv h3{margin:0;font-size:18px}.addr{color:var(--mu);font-size:13px;word-break:break-all}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-right:8px}
+.pill.off{background:var(--bad);color:#fff}.pill.on{background:var(--ac);color:#fff}.pill.wait{background:var(--warn);color:#1b1d22}
+.meta{font-size:13px;color:var(--mu);margin-top:4px}
+.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mu)}
+.new{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.new input{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.newf{margin-top:16px}.fg{display:grid;grid-template-columns:1fr 140px;gap:10px}.fg label{display:block;font-size:13px;color:var(--mu)}
+.fg .wide{grid-column:1/-1}.fg input{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn.sm{padding:6px 12px;font-size:13px}
+.logbox{grid-column:1/-1;background:#000;color:#b8f5c8;font:12px/1.4 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.conn input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%;margin:4px 0 10px}
+/* split */
+.stage{position:relative}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;z-index:3;
+color:#e0302c;border:.35em solid #e0302c;border-radius:.4em;padding:.15em .5em;font:900 clamp(22px,7vw,72px)/1 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+background:rgba(255,255,255,.08);opacity:.92;text-shadow:0 0 1px rgba(0,0,0,.3);box-shadow:0 0 0 2px rgba(224,48,44,.35) inset,0 4px 18px rgba(0,0,0,.45)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools .btn[aria-pressed=true]{background:var(--ac);border-color:var(--ac2);color:#fff}
+.screen{display:grid;gap:6px;background:#000;padding:6px;border-radius:10px;aspect-ratio:16/9;width:100%}
+.screen.l1{grid-template-columns:1fr}
+.screen.h2{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.screen.v2{grid-template-columns:1fr 1fr}
+.screen.q4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.view{position:relative;overflow:hidden;border-radius:4px;background:linear-gradient(#7ec0f0 0 55%,#5aa347 55% 62%,#8a6038 62%);min-height:0}
+.view:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.08) 23px 24px),repeating-linear-gradient(0deg,transparent 0 23px,rgba(0,0,0,.08) 23px 24px)}
+.hud{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:4px;max-width:90%}
+.cross{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;transform:translate(var(--rx,0),var(--ry,0))}
+.cross:before,.cross:after{content:"";position:absolute;background:#fff;mix-blend-mode:difference}
+.cross:before{left:7px;top:0;width:2px;height:16px}.cross:after{top:7px;left:0;height:2px;width:16px}
+.steve{position:absolute;left:50%;bottom:36%;width:18px;height:36px;background:#3a6bd1;border-top:12px solid #c99468;transform:translateX(var(--mx,0))}
+.act{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:4px;min-width:60px;text-align:right}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.slots label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.slots select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+@media(max-width:760px){.srv{grid-template-columns:48px 1fr}.srv .ico{width:48px;height:48px}.srv>div:last-child{grid-column:1/-1}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.msg{color:var(--mu);font-size:13px;margin-top:8px;min-height:20px}
+.tuto summary{cursor:pointer;font-weight:700;font-size:16px}
+.tuto ol{margin:12px 0 0;padding-left:22px;display:grid;gap:10px}
+.tuto li{line-height:1.5}
+.tuto code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px;word-break:break-all}
+.tuto .note{margin-top:12px;color:var(--mu);font-size:13px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><span class="cube" aria-hidden="true"></span>Legacy Servers</div>
+  <nav role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" data-tab="servers">Servidores</button>
+    <button role="tab" aria-selected="false" data-tab="split">Pantalla dividida</button>
+  </nav>
+  <div class="pad-chip"><span class="dot" id="padDot"></span><span id="padCount">Sin mandos</span></div>
+</div></header>
+
+<main>
+<!-- SERVIDORES -->
+<section id="servers">
+  <h1>Tus servidores</h1>
+  <p class="sub">Servidores de Opticraft Legacy. El estado que ves es real: lo informa el agente que corre en tu equipo o VPS.</p>
+  <details class="card tuto" id="tuto" open>
+    <summary>Tutorial: cómo crear un servidor</summary>
+    <ol>
+      <li><b>Iniciá el agente.</b> En la máquina donde correrá el servidor (tu PC o un VPS) abrí una terminal en la carpeta de <code>agent.js</code> y ejecutá <code>node agent.js</code>. Necesitás Node 16 o superior.</li>
+      <li><b>Copiá el token.</b> El agente imprime una línea <code>Token (pegalo en la web): …</code>. Copiá ese valor.</li>
+      <li><b>Conectá la web con el agente.</b> En esta página pegá la dirección (por defecto <code>http://127.0.0.1:8787</code>) y el token, y apretá <i>Conectar</i>. Cuando conecte, aparece el formulario "Nuevo servidor".</li>
+      <li><b>Completá el formulario:</b>
+        <ul>
+          <li><i>Nombre</i>: el que quieras (máx. 24 caracteres).</li>
+          <li><i>Puerto</i>: uno libre, distinto al de tus otros servidores (por ejemplo <code>25565</code>).</li>
+          <li><i>Comando de inicio</i>: el que arranca tu servidor de Opticraft Legacy. Escribí <code>{port}</code> donde va el puerto, por ejemplo <code>./Minecraft.Server.exe -port {port}</code>.</li>
+          <li><i>Carpeta del servidor</i> (opcional): la ruta donde está el servidor. Si la dejás vacía, el comando corre en la carpeta del agente.</li>
+        </ul>
+      </li>
+      <li><b>Creá e iniciá.</b> Apretá <i>Crear servidor</i> y después <i>Iniciar</i> en su tarjeta. Pasa por <i>Iniciando…</i> y queda <i>Online</i> cuando el proceso está vivo y el puerto acepta conexiones.</li>
+      <li><b>Revisá el registro</b> con el botón <i>Registro</i> si se queda en "Iniciando…" o vuelve a Offline: ahí ves la salida del comando y el error, si lo hay.</li>
+      <li><b>Conectate desde el juego</b> usando la dirección <code>IP-de-la-máquina:puerto</code>. Si jugás desde otro equipo, tenés que abrir ese puerto en el firewall o router.</li>
+    </ol>
+    <p class="note">Para detener un servidor usá <i>Detener</i> (primero envía <code>stop</code> y, si no responde, lo cierra a los pocos segundos). Solo se puede eliminar un servidor que esté detenido.</p>
+  </details>
+
+  <div id="srvList"></div>
+  <form class="card newf" id="newForm" autocomplete="off">
+    <h2>Nuevo servidor</h2>
+    <div class="fg">
+      <label>Nombre<input id="nName" maxlength="24" required></label>
+      <label>Puerto<input id="nPort" type="number" min="1" max="65535" value="25565" required></label>
+      <label class="wide">Comando de inicio<input id="nCmd" placeholder='Ej: ./Minecraft.Server.exe -port {port}' required></label>
+      <label class="wide">Carpeta del servidor <small>(opcional)</small><input id="nCwd" placeholder="Ej: /home/user/opticraft-legacy"></label>
+    </div>
+    <div class="row"><button class="btn go" type="submit">Crear servidor</button><span class="msg" id="newMsg"></span></div>
+  </form>
+</section>
+
+<!-- SPLIT -->
+<section id="split" hidden>
+  <h1>Pantalla dividida</h1>
+  <p class="sub">Hasta 4 jugadores en la misma consola. Asigná un mando a cada jugador y movelo para probarlo.</p>
+  <div class="tools" id="layoutBtns">
+    <button class="btn" data-l="l1" aria-pressed="false">1 jugador</button>
+    <button class="btn" data-l="h2" aria-pressed="false">2 · horizontal</button>
+    <button class="btn" data-l="v2" aria-pressed="false">2 · vertical</button>
+    <button class="btn" data-l="q4" aria-pressed="true">4 jugadores</button>
+  </div>
+  <div class="stage"><div class="screen q4" id="screen"></div><div class="stamp" aria-label="Próximamente">PRÓXIMAMENTE</div></div>
+  <div class="slots" id="slots"></div>
+</section>
+
+</main>
+<footer>Este proyecto no está afiliado con Mojang ni Microsoft.</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- pestañas ---------- */
+function showTab(t){
+  $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  ['servers','split'].forEach(id=>$('#'+id).hidden=id!==t);
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+}
+$$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['servers','split'].includes(h))showTab(h)});
+
+/* ---------- servidores (reales, vía agent.js) ---------- */
+let AGENT=store.get('ls.agent','http://127.0.0.1:8787'),TOKEN=store.get('ls.token',''),servers=[],agentOk=false,agentErr='',openLog={};
+async function api(p,o={}){
+  const r=await fetch(AGENT.replace(/\/$/,'')+p,{...o,headers:{'Content-Type':'application/json','X-Token':TOKEN}});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||('Error '+r.status));
+  return j;
+}
+async function refreshSrv(){
+  try{servers=await api('/servers');agentOk=true;agentErr=''}
+  catch(e){agentOk=false;agentErr=e.message==='Failed to fetch'?'No se pudo conectar con el agente.':e.message}
+  drawSrv();
+}
+function connCard(){
+  return `<div class="card conn"><h2>Agente no conectado</h2>
+  <p class="sub" style="margin-bottom:10px">${esc(agentErr)} Para que los servidores funcionen de verdad, ejecutá <b>node agent.js</b> en la máquina donde correrán, y pegá acá la dirección y el token que muestra.</p>
+  <label>Dirección del agente<input id="cAgent" value="${esc(AGENT)}"></label>
+  <label>Token<input id="cToken" value="${esc(TOKEN)}" placeholder="Token que imprime el agente"></label>
+  <button class="btn go" id="cBtn">Conectar</button></div>`;
+}
+function drawSrv(){
+  const keep=document.activeElement&&document.activeElement.id;
+  if(!agentOk){
+    if(!$('#cAgent'))$('#srvList').innerHTML=connCard();
+    $('#newForm').hidden=true;return;
+  }
+  $('#newForm').hidden=false;
+  const host=new URL(AGENT).hostname;
+  $('#srvList').innerHTML=servers.length?servers.map(s=>{
+    const st={off:['Offline','off'],wait:['Iniciando…','wait'],on:['Online','on']}[s.s];
+    return `<div class="card srv"><div class="ico">${esc(s.n[0].toUpperCase())}</div>
+    <div><h3>${esc(s.n)}</h3><div class="addr">${esc(host)}:${s.port}</div>
+    <div class="meta"><span class="pill ${st[1]}">${st[0]}</span></div>
+    <div class="tags"><span class="tag">Opticraft Legacy</span><span class="tag">Pantalla dividida</span><span class="tag">Mandos</span></div></div>
+    <div class="btns">${s.s==='off'?`<button class="btn go" data-id="${s.id}" data-a="start">Iniciar</button>`:`<button class="btn stop" data-id="${s.id}" data-a="stop">Detener</button>`}
+      <button class="btn sm" data-id="${s.id}" data-a="log">Registro</button>
+      ${s.s==='off'?`<button class="btn sm" data-id="${s.id}" data-a="del">Eliminar</button>`:''}</div>
+    ${openLog[s.id]?`<div class="logbox">${esc(s.log.join('\n')||'(sin salida todavía)')}</div>`:''}</div>`}).join(''):'<p class="sub">Todavía no hay servidores. Creá el primero abajo.</p>';
+  if(keep&&$('#'+keep))$('#'+keep).focus();
+}
+$('#srvList').onclick=async e=>{
+  if(e.target.id==='cBtn'){AGENT=$('#cAgent').value.trim();TOKEN=$('#cToken').value.trim();store.set('ls.agent',AGENT);store.set('ls.token',TOKEN);return refreshSrv()}
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const id=b.dataset.id,a=b.dataset.a;
+  if(a==='log'){openLog[id]=!openLog[id];return drawSrv()}
+  try{
+    if(a==='del'){if(!confirm('¿Eliminar este servidor de la lista?'))return;await api('/servers/'+id,{method:'DELETE'})}
+    else await api('/servers/'+id+'/'+a,{method:'POST'});
+  }catch(err){alert(err.message)}
+  refreshSrv();
+};
+$('#newForm').onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    await api('/servers',{method:'POST',body:JSON.stringify({n:$('#nName').value,port:$('#nPort').value,cmd:$('#nCmd').value,cwd:$('#nCwd').value})});
+    $('#nName').value='';$('#nPort').value=+$('#nPort').value+1;$('#newMsg').textContent='Servidor creado.';refreshSrv();
+  }catch(err){$('#newMsg').textContent=err.message}
+};
+refreshSrv();setInterval(refreshSrv,2000);
+
+/* ---------- acciones por defecto (Legacy Edition) ---------- */
+const ACTIONS=[
+ ['jump','Saltar'],['attack','Golpear / destruir'],['use','Usar / colocar'],['inv','Inventario'],
+ ['craft','Fabricar'],['drop','Soltar objeto'],['prev','Objeto anterior'],['next','Objeto siguiente'],
+ ['sneak','Agacharse / bajar'],['pause','Pausa / menú']];
+const map={jump:0,attack:7,use:6,inv:3,craft:2,drop:1,prev:4,next:5,sneak:10,pause:9};
+const dz=0.15;
+
+
+/* ---------- lectura de mandos ---------- */
+const pads=()=>[...(navigator.getGamepads?navigator.getGamepads():[])].filter(Boolean);
+const dzv=v=>Math.abs(v)<dz?0:v;
+function refreshPadList(){
+  const ps=pads();
+  $('#padDot').classList.toggle('on',ps.length>0);
+  $('#padCount').textContent=ps.length?ps.length+(ps.length>1?' mandos':' mando'):'Sin mandos';
+  buildSlots();
+}
+addEventListener('gamepadconnected',refreshPadList);
+addEventListener('gamepaddisconnected',refreshPadList);
+
+/* ---------- pantalla dividida ---------- */
+let layout=store.get('ls.layout','q4'),assign=store.get('ls.assign',[0,1,2,3]);
+const COUNT={l1:1,h2:2,v2:2,q4:4};
+function buildSplit(){
+  $('#screen').className='screen '+layout;
+  $$('#layoutBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===layout));
+  const n=COUNT[layout];
+  $('#screen').innerHTML=Array.from({length:n},(_,i)=>`<div class="view" id="v${i}"><div class="hud">Jugador ${i+1} · <span id="hn${i}">sin mando</span></div><div class="steve" id="st${i}"></div><div class="cross" id="cr${i}"></div><div class="act" id="ac${i}">—</div></div>`).join('');
+  buildSlots();
+}
+function buildSlots(){
+  const ps=pads(),n=COUNT[layout];
+  $('#slots').innerHTML=Array.from({length:n},(_,i)=>`<div><label for="as${i}">Jugador ${i+1}</label><select id="as${i}" data-i="${i}"><option value="-1">Sin asignar</option>${ps.map((p,j)=>`<option value="${j}" ${assign[i]===j?'selected':''}>Mando ${j+1}</option>`).join('')}</select></div>`).join('');
+}
+$('#slots').onchange=e=>{const i=+e.target.dataset.i;assign[i]=+e.target.value;store.set('ls.assign',assign)};
+$('#layoutBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;layout=b.dataset.l;store.set('ls.layout',layout);buildSplit()};
+buildSplit();
+
+/* ---------- bucle ---------- */
+let lastAct={};
+function loop(){
+  const ps=pads();
+  /* pantallas */
+  for(let i=0;i<COUNT[layout];i++){
+    const gp=ps[assign[i]];const hn=$('#hn'+i);if(!hn)continue;
+    if(!gp){hn.textContent='sin mando';continue}
+    hn.textContent='Mando '+(gp.index+1);
+    $('#st'+i).style.setProperty('--mx',dzv(gp.axes[0]||0)*60+'px');
+    $('#cr'+i).style.setProperty('--rx',dzv(gp.axes[2]||0)*50+'px');
+    $('#cr'+i).style.setProperty('--ry',dzv(gp.axes[3]||0)*40+'px');
+    const hit=ACTIONS.find(([k])=>gp.buttons[map[k]]&&gp.buttons[map[k]].pressed);
+    if(hit)$('#ac'+i).textContent=hit[1];else if($('#ac'+i).textContent!=='—'&&!lastAct[i])lastAct[i]=setTimeout(()=>{const e=$('#ac'+i);if(e)e.textContent='—';lastAct[i]=0},700);
+    if(hit&&lastAct[i]){clearTimeout(lastAct[i]);lastAct[i]=0}
+  }
+  requestAnimationFrame(loop);
+}
+refreshPadList();loop();
+const h=location.hash.slice(1);if(['servers','split'].includes(h))showTab(h);
+</script>
+</body>
+</html>
